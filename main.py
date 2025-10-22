@@ -17,7 +17,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # em produção, substitua pelo domínio da sua extensão/backend
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -82,12 +82,10 @@ async def captions_batch(payload: BatchPayload):
     items = []
     for url in payload.urls:
         try:
-            # buscar imagem (timeout para evitar travar)
             resp = requests.get(url, timeout=10)
             resp.raise_for_status()
             img = Image.open(BytesIO(resp.content)).convert("RGB")
 
-            # gerar legenda
             inputs = processor(images=img, return_tensors="pt")
             with torch.no_grad():
                 out = model.generate(**inputs)
