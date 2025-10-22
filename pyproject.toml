@@ -1,0 +1,16 @@
+[project]
+name = "wwreader"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.116.1",
+    "requests>=2.32.5",
+    "sentencepiece>=0.2.1",
+    "torch>=2.8.0",
+    "torchaudio>=2.8.0",
+    "torchvision>=0.23.0",
+    "transformers>=4.56.2",
+    "uvicorn>=0.35.0",
+]
